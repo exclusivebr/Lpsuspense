@@ -72,7 +72,7 @@ export default function Community() {
         <div className="reveal mx-auto max-w-4xl text-center">
           <Badge>ACESSO VITALÍCIO À COMUNIDADE</Badge>
           <h2 id="community-title" className="mt-7 font-display text-[2rem] leading-[1.04] font-extrabold tracking-[-0.03em] text-balance uppercase sm:text-5xl lg:text-6xl">
-            A mentoria termina. <span className="text-gradient">Sua evolução continua.</span>
+            A mentoria termina. <span className="text-gradient-anim">Sua evolução continua.</span>
           </h2>
           <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-mist sm:text-lg">
             Ao participar da mentoria, você também receberá <strong className="font-semibold text-snow">acesso vitalício à comunidade Marcha no Tráfego</strong>.
@@ -82,7 +82,7 @@ export default function Community() {
         </div>
 
         {/* Mockups */}
-        <div className="reveal relative mx-auto mt-16 max-w-5xl">
+        <div className="reveal zoom relative mx-auto mt-16 max-w-5xl">
           <div aria-hidden className="absolute inset-x-10 top-10 bottom-0 rounded-[3rem] bg-blue/25 blur-[90px]" />
           {/* Notebook */}
           <div className="relative mx-auto w-[88%] sm:w-[80%]">
@@ -95,6 +95,25 @@ export default function Community() {
               </div>
             </div>
             <div aria-hidden className="mx-[-5%] h-3 rounded-b-xl bg-gradient-to-b from-[#1a2530] to-[#0a1118] sm:h-4" />
+          </div>
+          {/* Avisos flutuantes (decorativos) */}
+          <div aria-hidden className="absolute -left-1 top-[12%] z-10 hidden animate-float sm:block">
+            <div className="glow-card flex items-center gap-3 rounded-2xl px-4 py-3 shadow-2xl shadow-black/60 backdrop-blur">
+              <span className="icon-tile size-9 rounded-lg"><Megaphone className="size-4" /></span>
+              <div>
+                <p className="text-[10px] font-semibold tracking-[0.16em] text-cyan">NOVIDADE</p>
+                <p className="text-xs text-snow">Atualização nas plataformas</p>
+              </div>
+            </div>
+          </div>
+          <div aria-hidden className="absolute left-[6%] bottom-[8%] z-10 hidden animate-float [animation-delay:-3s] sm:block">
+            <div className="glow-card flex items-center gap-3 rounded-2xl px-4 py-3 shadow-2xl shadow-black/60 backdrop-blur">
+              <span className="icon-tile size-9 rounded-lg"><Bot className="size-4" /></span>
+              <div>
+                <p className="text-[10px] font-semibold tracking-[0.16em] text-cyan">INTELIGÊNCIA ARTIFICIAL</p>
+                <p className="text-xs text-snow">Ferramentas e tendências</p>
+              </div>
+            </div>
           </div>
           {/* Smartphone */}
           <div className="absolute -bottom-6 right-0 w-[34%] max-w-[230px] animate-float sm:right-[2%] sm:w-[26%]">
@@ -116,8 +135,8 @@ export default function Community() {
           </div>
           <ul className="grid gap-3 sm:grid-cols-2">
             {TOPICS.map(({ icon: Icon, t }, i) => (
-              <li key={t} className="reveal glow-card flex items-center gap-4 rounded-2xl p-4" style={{ "--d": `${(i % 2) * 70}ms` } as React.CSSProperties}>
-                <span className="icon-tile size-10 rounded-lg"><Icon className="size-[18px]" aria-hidden /></span>
+              <li key={t} className="reveal spotlight glow-card group flex items-center gap-4 rounded-2xl p-4" style={{ "--d": `${(i % 2) * 70}ms` } as React.CSSProperties}>
+                <span className="icon-tile size-10 rounded-lg transition-transform duration-500 group-hover:rotate-[-8deg] group-hover:scale-110"><Icon className="size-[18px]" aria-hidden /></span>
                 <span className="text-[15px] leading-snug text-snow/90">{t}</span>
               </li>
             ))}

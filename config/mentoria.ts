@@ -165,8 +165,8 @@ export const siteConfig = {
     googleAdsId: env(process.env.NEXT_PUBLIC_GOOGLE_ADS_ID),
     /** Rótulo da conversão de clique no WhatsApp no Google Ads (opcional), ex.: "AbCdEfGh123" */
     googleAdsWhatsappLabel: env(process.env.NEXT_PUBLIC_GOOGLE_ADS_WHATSAPP_LABEL),
-    /** Meta Pixel */
-    metaPixelId: env(process.env.NEXT_PUBLIC_META_PIXEL_ID, "1635631151305177"),
+    /** Meta Pixel da mentoria (novo pixel — preencher quando estiver criado) */
+    metaPixelId: env(process.env.NEXT_PUBLIC_MENTORIA_META_PIXEL_ID),
     /** TikTok Pixel */
     tiktokPixelId: env(process.env.NEXT_PUBLIC_TIKTOK_PIXEL_ID),
   },

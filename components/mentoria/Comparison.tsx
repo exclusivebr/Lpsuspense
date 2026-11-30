@@ -17,7 +17,7 @@ export default function Comparison() {
       <div className="container-x">
         <SectionHeading eyebrow="Comparação" id="compare-title" title={<>Continuar tentando sozinho ou <span className="text-gradient">evoluir com direcionamento?</span></>} />
 
-        <div className="reveal relative mx-auto mt-14 max-w-4xl">
+        <div className="relative mx-auto mt-14 max-w-4xl">
           <table className="w-full table-fixed border-separate border-spacing-0 text-left">
             <caption className="sr-only">Comparação entre evoluir sozinho e participar da Mentoria Marcha no Tráfego</caption>
             <thead>
@@ -32,7 +32,7 @@ export default function Comparison() {
               {ROWS.map(([a, b], i) => {
                 const last = i === ROWS.length - 1;
                 return (
-                  <tr key={a}>
+                  <tr key={a} className="reveal" style={{ "--d": `${i * 90}ms` } as React.CSSProperties}>
                     <td className={`border-t border-line px-3 py-4 align-middle sm:px-6 ${last ? "border-b" : ""}`}>
                       <span className="flex items-start gap-2.5 text-sm text-mist sm:text-[15px]">
                         <CircleMinus className="mt-0.5 size-[18px] shrink-0 text-mist/50" aria-hidden />
@@ -41,7 +41,7 @@ export default function Comparison() {
                     </td>
                     <td className={`border-x border-t border-cyan/50 border-t-cyan/15 bg-cyan/[0.07] px-3 py-4 align-middle sm:px-6 ${last ? "rounded-b-2xl border-b border-b-cyan/50 shadow-[0_20px_40px_-20px_rgba(0,220,232,0.7)]" : ""}`}>
                       <span className="flex items-start gap-2.5 text-sm font-semibold text-snow sm:text-[15px]">
-                        <CircleCheck className="mt-0.5 size-[18px] shrink-0 text-cyan" aria-hidden />
+                        <CircleCheck className="pop mt-0.5 size-[18px] shrink-0 text-cyan" style={{ "--d2": `${i * 90 + 350}ms` } as React.CSSProperties} aria-hidden />
                         {b}
                       </span>
                     </td>

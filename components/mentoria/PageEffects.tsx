@@ -31,6 +31,42 @@ export default function PageEffects() {
       els.forEach((el) => io!.observe(el));
     }
 
+    // Contadores (ex.: 0 → 60) quando o número aparece na tela
+    const counters = Array.from(document.querySelectorAll<HTMLElement>("[data-count-to]"));
+    let countIo: IntersectionObserver | null = null;
+    if (!reduce && "IntersectionObserver" in window) {
+      countIo = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (!e.isIntersecting) continue;
+            const el = e.target as HTMLElement;
+            countIo?.unobserve(el);
+            const to = Number(el.dataset.countTo) || 0;
+            const start = performance.now();
+            const dur = 1600;
+            const tick = (now: number) => {
+              const t = Math.min(1, (now - start) / dur);
+              el.textContent = String(Math.round(to * (1 - Math.pow(1 - t, 3))));
+              if (t < 1) requestAnimationFrame(tick);
+            };
+            requestAnimationFrame(tick);
+          }
+        },
+        { threshold: 0.6 },
+      );
+      counters.forEach((el) => countIo!.observe(el));
+    }
+
+    // Luz que acompanha o cursor nos cards
+    const onMove = (e: PointerEvent) => {
+      const card = (e.target as HTMLElement).closest<HTMLElement>(".spotlight");
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      card.style.setProperty("--my", `${e.clientY - r.top}px`);
+    };
+    document.addEventListener("pointermove", onMove, { passive: true });
+
     // Profundidade de rolagem
     const marks = [25, 50, 75, 90, 100];
     const sent = new Set<number>();
@@ -41,7 +77,9 @@ export default function PageEffects() {
       requestAnimationFrame(() => {
         ticking = false;
         const h = document.documentElement.scrollHeight - window.innerHeight;
-        const pct = h > 0 ? Math.round((window.scrollY / h) * 100) : 100;
+        const ratio = h > 0 ? Math.min(1, window.scrollY / h) : 1;
+        document.documentElement.style.setProperty("--scroll", ratio.toFixed(4));
+        const pct = Math.round(ratio * 100);
         for (const m of marks) {
           if (pct >= m && !sent.has(m)) {
             sent.add(m);
@@ -51,8 +89,11 @@ export default function PageEffects() {
       });
     };
     window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
     return () => {
       io?.disconnect();
+      countIo?.disconnect();
+      document.removeEventListener("pointermove", onMove);
       window.removeEventListener("scroll", onScroll);
     };
   }, []);

@@ -1,4 +1,4 @@
-import { BrainCircuit, Compass, LineChart } from "lucide-react";
+import { BrainCircuit, CheckCircle2, Compass, LineChart, XCircle } from "lucide-react";
 import SectionHeading from "./SectionHeading";
 
 export default function About() {
@@ -13,8 +13,8 @@ export default function About() {
               { icon: LineChart, t: "Decidir com dados" },
               { icon: Compass, t: "Visão estratégica" },
             ].map(({ icon: Icon, t }) => (
-              <li key={t} className="flex items-center gap-3 rounded-2xl border border-line bg-navy/60 px-4 py-3.5">
-                <Icon className="size-5 shrink-0 text-cyan" aria-hidden />
+              <li key={t} className="group flex items-center gap-3 rounded-2xl border border-line bg-navy/60 px-4 py-3.5 transition-colors duration-300 hover:border-cyan/40">
+                <Icon className="size-5 shrink-0 text-cyan transition-transform duration-300 group-hover:scale-125" aria-hidden />
                 <span className="text-sm font-medium text-snow">{t}</span>
               </li>
             ))}
@@ -30,11 +30,26 @@ export default function About() {
             Durante 60 dias, você fará parte de um ambiente de aprendizado, acompanhamento estratégico, troca de experiências e desenvolvimento
             profissional.
           </p>
-          <p className="reveal">O objetivo não é simplesmente ensinar você a apertar botões dentro de uma plataforma de anúncios.</p>
-          <p className="reveal text-snow">
-            É ensinar você a pensar como um gestor de tráfego, tomar decisões baseadas em dados, identificar oportunidades e desenvolver uma visão
-            estratégica sobre o mercado digital.
-          </p>
+          {/* O que a mentoria NÃO é x o que ela É */}
+          <div className="grid gap-3 py-2 sm:grid-cols-2">
+            <div className="reveal from-left relative rounded-2xl border border-line bg-snow/[0.02] p-5">
+              <span className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.18em] text-mist/70 uppercase">
+                <XCircle className="size-4" aria-hidden /> Não é
+              </span>
+              <p className="mt-3 text-[15px] leading-relaxed text-mist">
+                O objetivo não é simplesmente ensinar você a apertar botões dentro de uma plataforma de anúncios.
+              </p>
+            </div>
+            <div className="reveal from-right spotlight glow-card p-5" style={{ "--d": "120ms" } as React.CSSProperties}>
+              <span className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.18em] text-cyan uppercase">
+                <CheckCircle2 className="size-4" aria-hidden /> É
+              </span>
+              <p className="mt-3 text-[15px] leading-relaxed text-snow">
+                É ensinar você a pensar como um gestor de tráfego, tomar decisões baseadas em dados, identificar oportunidades e desenvolver uma visão
+                estratégica sobre o mercado digital.
+              </p>
+            </div>
+          </div>
           <p className="reveal">
             Independentemente do seu nível de experiência, a proposta é ajudar você a entender onde está, identificar o que precisa melhorar e ter
             mais clareza sobre seus próximos passos.

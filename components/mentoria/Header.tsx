@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { ChevronRight, Menu, X } from "lucide-react";
 import Logo from "./Logo";
 import WhatsAppButton from "./WhatsAppButton";
 
@@ -19,6 +19,7 @@ export const NAV = [
 export default function Header({ showResults }: { showResults: boolean }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("#inicio");
   const items = NAV.filter((n) => showResults || n.href !== "#resultados");
 
   useEffect(() => {
@@ -27,6 +28,20 @@ export default function Header({ showResults }: { showResults: boolean }) {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  // Destaca no menu a seção que está na tela
+  useEffect(() => {
+    const sections = items.map((n) => document.querySelector<HTMLElement>(n.href)).filter(Boolean) as HTMLElement[];
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) if (e.isIntersecting) setActive(`#${e.target.id}`);
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    sections.forEach((s) => io.observe(s));
+    return () => io.disconnect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [showResults]);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -41,6 +56,8 @@ export default function Header({ showResults }: { showResults: boolean }) {
         scrolled || open ? "border-b border-line bg-ink/70 backdrop-blur-xl backdrop-saturate-150" : "border-b border-transparent"
       }`}
     >
+      {/* Progresso de leitura */}
+      <div aria-hidden className="read-progress absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-cyan to-blue" />
       <div className="container-x flex h-[72px] items-center justify-between gap-6">
         <a href="#inicio" className="shrink-0" aria-label="Marcha no Tráfego — voltar ao início">
           <Logo height={34} />
@@ -50,8 +67,20 @@ export default function Header({ showResults }: { showResults: boolean }) {
           <ul className="flex items-center gap-1">
             {items.map((n) => (
               <li key={n.href}>
-                <a href={n.href} className="rounded-full px-3 py-2 text-[13px] font-medium text-mist transition-colors hover:text-snow">
+                <a
+                  href={n.href}
+                  aria-current={active === n.href ? "true" : undefined}
+                  className={`relative rounded-full px-3 py-2 text-[13px] font-medium transition-colors duration-300 hover:text-snow ${
+                    active === n.href ? "bg-cyan/[0.08] text-snow" : "text-mist"
+                  }`}
+                >
                   {n.label}
+                  <span
+                    aria-hidden
+                    className={`absolute inset-x-3 -bottom-px h-px bg-gradient-to-r from-cyan to-blue transition-transform duration-500 ${
+                      active === n.href ? "scale-x-100" : "scale-x-0"
+                    }`}
+                  />
                 </a>
               </li>
             ))}
@@ -89,9 +118,10 @@ export default function Header({ showResults }: { showResults: boolean }) {
                 <a
                   href={n.href}
                   onClick={() => setOpen(false)}
-                  className="flex items-center justify-between border-b border-line py-4 font-display text-lg font-semibold text-snow"
+                  className={`flex items-center justify-between border-b border-line py-4 font-display text-lg font-semibold ${active === n.href ? "text-cyan" : "text-snow"}`}
                 >
                   {n.label}
+                  <ChevronRight className="size-5 text-mist/50" aria-hidden />
                 </a>
               </li>
             ))}

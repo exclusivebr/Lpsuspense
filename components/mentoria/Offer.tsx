@@ -31,9 +31,11 @@ export default function Offer() {
           </p>
         </div>
 
-        <div className="reveal relative mx-auto mt-14 max-w-2xl">
-          <div aria-hidden className="absolute -inset-px rounded-[2rem] bg-[linear-gradient(140deg,#00DCE8,rgba(0,141,255,0.2)_40%,rgba(0,220,232,0.1)_60%,#008DFF)] opacity-80 blur-[2px]" />
-          <div className="relative overflow-hidden rounded-[2rem] bg-[linear-gradient(180deg,#0E1922,#070C11)] p-7 sm:p-12">
+        <div className="reveal zoom relative mx-auto mt-14 max-w-2xl">
+          <div aria-hidden className="absolute -inset-4 rounded-[2.5rem] bg-cyan/20 blur-3xl" />
+          <div className="relative overflow-hidden rounded-[2rem] p-[1.5px]">
+          <div aria-hidden className="aurora-spin absolute left-1/2 top-1/2 aspect-square w-[160%] -translate-x-1/2 -translate-y-1/2 bg-[conic-gradient(from_0deg,transparent_0deg,#00DCE8_60deg,#008DFF_120deg,transparent_180deg,transparent_360deg)]" />
+          <div className="relative overflow-hidden rounded-[calc(2rem-1.5px)] bg-[linear-gradient(180deg,#0E1922,#070C11)] p-7 sm:p-12">
             <div aria-hidden className="grid-bg absolute inset-0 opacity-50" />
             <div className="relative">
               <div className="flex flex-wrap items-center justify-between gap-4">
@@ -48,8 +50,8 @@ export default function Offer() {
 
               <p className="mt-8 text-xs font-semibold tracking-[0.18em] text-mist uppercase">Tudo o que está incluso</p>
               <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-                {INCLUDED.map((item) => (
-                  <li key={item} className="flex items-start gap-3">
+                {INCLUDED.map((item, i) => (
+                  <li key={item} className="reveal flex items-start gap-3" style={{ "--d": `${i * 70}ms` } as React.CSSProperties}>
                     <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-gradient-to-br from-cyan to-blue text-ink">
                       <Check className="size-3" strokeWidth={3.5} aria-hidden />
                     </span>
@@ -70,6 +72,7 @@ export default function Offer() {
                 Atendimento diretamente pelo WhatsApp.
               </p>
             </div>
+          </div>
           </div>
         </div>
       </div>

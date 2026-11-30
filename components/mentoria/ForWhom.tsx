@@ -18,8 +18,8 @@ export default function ForWhom() {
         <SectionHeading eyebrow="Para quem é" id="forwhom-title" title={<>Essa mentoria é para <span className="text-gradient">você que…</span></>} />
         <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
           {CARDS.map(({ icon: Icon, title, text }, i) => (
-            <li key={title} className="reveal glow-card glow-card-hover p-6 sm:p-7" style={{ "--d": `${(i % 3) * 90}ms` } as React.CSSProperties}>
-              <span className="icon-tile"><Icon className="size-5" aria-hidden /></span>
+            <li key={title} className="reveal spotlight glow-card glow-card-hover group p-6 sm:p-7" style={{ "--d": `${(i % 3) * 90}ms` } as React.CSSProperties}>
+              <span className="icon-tile transition-transform duration-500 group-hover:-translate-y-1 group-hover:rotate-[-6deg]"><Icon className="size-5" aria-hidden /></span>
               <h3 className="mt-5 font-display text-lg font-bold text-snow">{title}</h3>
               <p className="mt-2 text-[15px] leading-relaxed text-mist">{text}</p>
             </li>

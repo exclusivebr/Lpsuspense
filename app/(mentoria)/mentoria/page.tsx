@@ -13,6 +13,7 @@ import Footer from "@/components/mentoria/Footer";
 import ForWhom from "@/components/mentoria/ForWhom";
 import Header from "@/components/mentoria/Header";
 import Hero from "@/components/mentoria/Hero";
+import Marquee from "@/components/mentoria/Marquee";
 import Mentor from "@/components/mentoria/Mentor";
 import Networking from "@/components/mentoria/Networking";
 import Offer from "@/components/mentoria/Offer";
@@ -52,6 +53,9 @@ export default function MentoriaPage() {
       <main id="conteudo">
         <Hero />
         <BenefitsBar />
+        <div className="overflow-hidden pt-20 pb-2 sm:pt-24">
+          <Marquee />
+        </div>
         <About />
         <ForWhom />
         <Pillars />

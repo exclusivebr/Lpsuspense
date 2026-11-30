@@ -129,3 +129,125 @@
   }
 }
 
+
+/* ======================= Animações extras ======================= */
+
+@keyframes word-rise {
+  from { transform: translateY(105%); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes aurora {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(6%, -4%) scale(1.08); }
+  66% { transform: translate(-5%, 5%) scale(0.95); }
+}
+@keyframes shine {
+  0%, 60% { transform: translateX(-120%) skewX(-20deg); }
+  100% { transform: translateX(320%) skewX(-20deg); }
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+@keyframes draw {
+  from { stroke-dashoffset: var(--len, 600); }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes grow-y {
+  0%, 100% { transform: scaleY(0.45); }
+  50% { transform: scaleY(1); }
+}
+@keyframes scroll-cue {
+  0% { transform: translateY(0); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translateY(14px); opacity: 0; }
+}
+@keyframes node-pulse {
+  0%, 100% { opacity: 0.35; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.35); }
+}
+@keyframes gradient-pan {
+  to { background-position: 200% center; }
+}
+
+/* Título palavra por palavra */
+.word-mask { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: 0.06em; margin-bottom: -0.06em; }
+.word {
+  display: inline-block;
+  animation: word-rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 70ms + 150ms);
+}
+
+/* Gradiente animado no texto de destaque */
+.text-gradient-anim {
+  background: linear-gradient(100deg, #00dce8, #5fe9f2, #008dff, #00dce8);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-pan 6s linear infinite;
+}
+
+/* Brilho atravessando o botão */
+.btn-shine { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none; }
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0; left: 0;
+  width: 35%;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.55), transparent);
+  animation: shine 3.6s ease-in-out infinite;
+}
+
+/* Aurora (luzes que se movem no fundo) */
+.aurora { animation: aurora 18s ease-in-out infinite; will-change: transform; }
+.aurora-slow { animation: aurora 26s ease-in-out infinite reverse; will-change: transform; }
+
+/* Faixa rolando */
+.marquee-track { display: flex; width: max-content; animation: marquee 38s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+/* Barras e linhas animadas */
+.bar-grow { transform-origin: bottom; animation: grow-y 2.2s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -0.3s); }
+.line-draw { stroke-dasharray: var(--len, 600); animation: draw 2.4s cubic-bezier(0.4, 0, 0.2, 1) 0.4s both; }
+.scroll-cue { animation: scroll-cue 1.8s ease-out infinite; }
+.node-pulse { transform-box: fill-box; transform-origin: center; animation: node-pulse 3s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -0.45s); }
+
+/* Desenho ao entrar na tela */
+.ring-prog { stroke-dashoffset: 326.7; transition: stroke-dashoffset 2.2s cubic-bezier(0.4, 0, 0.2, 1) 0.2s; }
+.is-in .ring-prog { stroke-dashoffset: 0; }
+.fill-x { transform: scaleX(0); transform-origin: left; transition: transform 1.8s cubic-bezier(0.4, 0, 0.2, 1) 0.3s; }
+.is-in .fill-x { transform: scaleX(1); }
+.pop { opacity: 0; transform: scale(0.6); transition: opacity 0.5s, transform 0.6s cubic-bezier(0.3, 1.5, 0.5, 1); transition-delay: var(--d2, 0ms); }
+.is-in .pop { opacity: 1; transform: none; }
+
+/* Variações de entrada */
+.reveal.from-left { transform: translateX(-36px); }
+.reveal.from-right { transform: translateX(36px); }
+.reveal.zoom { transform: scale(0.94); }
+.reveal.is-in { opacity: 1; transform: none; }
+
+/* Luz que acompanha o cursor nos cards */
+.spotlight::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s;
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgb(0 220 232 / 0.12), transparent 60%);
+}
+.spotlight:hover::after { opacity: 1; }
+
+/* Barra de progresso de leitura */
+.read-progress { transform: scaleX(var(--scroll, 0)); transform-origin: left; }
+
+@media (prefers-reduced-motion: reduce) {
+  .word, .ring-prog, .fill-x, .pop, .line-draw { animation: none !important; opacity: 1 !important; transform: none !important; stroke-dashoffset: 0 !important; }
+  .marquee-track, .aurora, .aurora-slow, .btn-shine, .bar-grow, .node-pulse, .scroll-cue { animation: none !important; }
+}
+
+/* Luz girando na borda do card de oferta */
+@keyframes spin-border { to { transform: translate(-50%, -50%) rotate(360deg); } }
+.aurora-spin { animation: spin-border 6s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .aurora-spin { animation: none !important; } }

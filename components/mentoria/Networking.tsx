@@ -30,9 +30,14 @@ function NetworkGraphic() {
       {edges.map(([a, b], i) => (
         <line key={i} x1={nodes[a][0]} y1={nodes[a][1]} x2={nodes[b][0]} y2={nodes[b][1]} stroke="rgba(0,220,232,.28)" strokeWidth="1.2" strokeDasharray="4 5" className="animate-dash" />
       ))}
+      {edges.slice(0, 8).map(([a, b], i) => (
+        <circle key={`s${i}`} r="2.5" fill="#F5F7FA">
+          <animateMotion dur={`${2.6 + (i % 4) * 0.7}s`} begin={`${i * 0.4}s`} repeatCount="indefinite" path={`M${nodes[a][0]} ${nodes[a][1]} L${nodes[b][0]} ${nodes[b][1]}`} />
+        </circle>
+      ))}
       {nodes.map(([x, y, r], i) => (
         <g key={i}>
-          <circle cx={x} cy={y} r={r * 2.4} fill="rgba(0,220,232,.07)" />
+          <circle cx={x} cy={y} r={r * 2.4} fill="rgba(0,220,232,.1)" className="node-pulse" style={{ "--i": i } as React.CSSProperties} />
           <circle cx={x} cy={y} r={r} fill="url(#node)" />
         </g>
       ))}
@@ -58,15 +63,15 @@ export default function Networking() {
 
           <ul className="mt-10 grid gap-3 sm:grid-cols-2">
             {BENEFITS.map(({ icon: Icon, t }, i) => (
-              <li key={t} className="reveal flex items-start gap-3 rounded-xl border border-line bg-navy/50 px-4 py-3.5" style={{ "--d": `${(i % 2) * 70}ms` } as React.CSSProperties}>
-                <Icon className="mt-0.5 size-[18px] shrink-0 text-cyan" aria-hidden />
+              <li key={t} className="reveal group flex items-start gap-3 rounded-xl border border-line bg-navy/50 px-4 py-3.5 transition-colors duration-300 hover:border-cyan/40 hover:bg-navy" style={{ "--d": `${(i % 2) * 70}ms` } as React.CSSProperties}>
+                <Icon className="mt-0.5 size-[18px] shrink-0 text-cyan transition-transform duration-300 group-hover:scale-125" aria-hidden />
                 <span className="text-[15px] leading-snug text-snow/90">{t}</span>
               </li>
             ))}
           </ul>
         </div>
 
-        <div className="reveal relative">
+        <div className="reveal zoom relative">
           <div className="glow-card relative mx-auto aspect-square w-full max-w-[480px] overflow-hidden rounded-[2rem] p-6">
             <div className="grid-bg absolute inset-0 opacity-60" aria-hidden />
             <NetworkGraphic />

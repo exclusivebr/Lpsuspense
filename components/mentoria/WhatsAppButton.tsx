@@ -34,8 +34,9 @@ export default function WhatsAppButton({ section, children, variant = "primary",
       onClick={() => trackWhatsappClick(section, label)}
       className={`${base} ${sizes} ${variants} ${className}`}
     >
-      {icon === "whatsapp" ? <WhatsAppIcon className="size-5 shrink-0" /> : null}
-      <span>{children}</span>
+      {variant === "primary" ? <span aria-hidden className="btn-shine" /> : null}
+      {icon === "whatsapp" ? <WhatsAppIcon className="relative size-5 shrink-0 transition-transform duration-300 group-hover:rotate-[-10deg] group-hover:scale-110" /> : null}
+      <span className="relative">{children}</span>
       {icon === "arrow" ? <ArrowRight className="size-4 shrink-0 transition-transform group-hover:translate-x-1" aria-hidden /> : null}
       <span className="sr-only"> (abre o WhatsApp em nova aba)</span>
     </a>

@@ -66,6 +66,7 @@ próxima turma, IDs de rastreamento e modo de consentimento. Imagens vão em `pu
 ## Rastreamento
 
 Os scripts só carregam quando o ID correspondente está preenchido (GTM, GA4, Google Ads, Meta Pixel, TikTok Pixel).
+A mentoria usa um **Meta Pixel próprio**, na variável `NEXT_PUBLIC_MENTORIA_META_PIXEL_ID` — separado do pixel da página de suspense (`NEXT_PUBLIC_META_PIXEL_ID`).
 Se o GA4 estiver dentro do GTM, deixe `NEXT_PUBLIC_GA4_ID` vazio para não duplicar.
 
 Eventos enviados ao `window.dataLayer` (com UTMs e click IDs, quando houver):
