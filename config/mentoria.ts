@@ -104,7 +104,7 @@ export const siteConfig = {
     /** Foto principal (hero). Recomendado: vertical 4:5, fundo escuro, ~1200x1500. */
     heroPhoto: null as ImageAsset | null,
     /** Foto da seção "Seu mentor". Se null, usa a mesma do hero. */
-    aboutPhoto: null as ImageAsset | null,
+    aboutPhoto: { src: "/mentoria/mentor.webp", alt: "Luis Fernando Mantovam, gestor de tráfego pago e fundador da Marcha no Tráfego", width: 1200, height: 1600 } as ImageAsset | null,
     instagram: {
       handle: "@mantovam_",
       url: "https://www.instagram.com/mantovam_/",

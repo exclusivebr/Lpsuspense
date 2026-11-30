@@ -27,8 +27,10 @@ export default function Mentor() {
           <div className="reveal lg:sticky lg:top-28 lg:self-start">
             <div className="relative mx-auto max-w-[460px]">
               <div aria-hidden className="absolute inset-6 rounded-[2rem] bg-[radial-gradient(ellipse_at_50%_20%,rgba(0,141,255,0.6),transparent_70%)] blur-2xl" />
-              <div className="glow-card relative aspect-[4/5] overflow-hidden rounded-[2rem]">
+              <div className="glow-card relative aspect-[3/4] overflow-hidden rounded-[2rem]">
                 <MentorPhoto photo={photo} sizes="(min-width:1024px) 40vw, 90vw" />
+                {/* Leve tom azul para integrar a foto à identidade visual */}
+                <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,transparent_40%,rgba(0,141,255,0.18))] mix-blend-multiply" />
                 <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_60%,rgba(5,9,13,0.92))]" />
                 <div className="absolute inset-x-0 bottom-0 p-6">
                   <p className="font-display text-xl font-extrabold tracking-[0.02em] text-snow">LUIS FERNANDO MANTOVAM</p>
