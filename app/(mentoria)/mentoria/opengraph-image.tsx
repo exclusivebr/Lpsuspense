@@ -1,10 +1,14 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
 export const alt = "Mentoria Marcha no Tráfego — 60 dias de acompanhamento em grupo";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function OpengraphImage() {
+export default async function OpengraphImage() {
+  const logo = await readFile(join(process.cwd(), "public/mentoria/logo.png"));
+  const logoSrc = `data:image/png;base64,${logo.toString("base64")}`;
   return new ImageResponse(
     (
       <div
@@ -20,9 +24,8 @@ export default function OpengraphImage() {
           fontFamily: "sans-serif",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 28, letterSpacing: 4, color: "#00DCE8", fontWeight: 700 }}>
-          MARCHA NO TRÁFEGO
-        </div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={logoSrc} width={237} height={116} alt="" />
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 26, letterSpacing: 6, color: "#A6B1BB", marginBottom: 18 }}>MENTORIA EM GRUPO · 60 DIAS DE ACOMPANHAMENTO</div>
           <div style={{ fontSize: 74, fontWeight: 800, lineHeight: 1.05, display: "flex", flexWrap: "wrap" }}>

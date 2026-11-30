@@ -10,7 +10,7 @@ export default function Footer() {
       <div className="container-x">
         <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
           <div className="max-w-sm">
-            <Logo height={40} />
+            <Logo height={60} />
             <p className="mt-4 text-sm text-mist">
               Uma iniciativa da{" "}
               {brand.agencyUrl ? (

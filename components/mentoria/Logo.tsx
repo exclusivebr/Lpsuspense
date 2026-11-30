@@ -3,11 +3,11 @@ import { siteConfig } from "@/config/mentoria";
 
 /** Logo oficial (definido em config/mentoria.ts). Enquanto não houver arquivo,
  *  mostra uma marca tipográfica provisória. */
-export default function Logo({ className = "", height = 36 }: { className?: string; height?: number }) {
+export default function Logo({ className = "", height = 36, priority = false }: { className?: string; height?: number; priority?: boolean }) {
   const logo = siteConfig.brand.logo;
   if (logo) {
     const width = Math.round((logo.width / logo.height) * height);
-    return <Image src={logo.src} alt={logo.alt} width={width} height={height} className={className} priority />;
+    return <Image src={logo.src} alt={logo.alt} width={width} height={height} className={`h-auto w-auto select-none ${className}`} style={{ height }} priority={priority} draggable={false} />;
   }
   return (
     <span className={`inline-flex items-center gap-2.5 ${className}`} aria-label={siteConfig.brand.name} role="img">

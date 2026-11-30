@@ -31,15 +31,26 @@ export default function Header({ showResults }: { showResults: boolean }) {
 
   // Destaca no menu a seção que está na tela
   useEffect(() => {
-    const sections = items.map((n) => document.querySelector<HTMLElement>(n.href)).filter(Boolean) as HTMLElement[];
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) if (e.isIntersecting) setActive(`#${e.target.id}`);
-      },
-      { rootMargin: "-45% 0px -50% 0px" },
-    );
-    sections.forEach((s) => io.observe(s));
-    return () => io.disconnect();
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const line = window.innerHeight * 0.4;
+      let current = items[0].href;
+      for (const n of items) {
+        const el = document.querySelector<HTMLElement>(n.href);
+        if (el && el.getBoundingClientRect().top <= line) current = n.href;
+      }
+      setActive(current);
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [showResults]);
 
@@ -58,9 +69,9 @@ export default function Header({ showResults }: { showResults: boolean }) {
     >
       {/* Progresso de leitura */}
       <div aria-hidden className="read-progress absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-cyan to-blue" />
-      <div className="container-x flex h-[72px] items-center justify-between gap-6">
+      <div className="container-x flex h-[76px] items-center justify-between gap-6">
         <a href="#inicio" className="shrink-0" aria-label="Marcha no Tráfego — voltar ao início">
-          <Logo height={34} />
+          <Logo height={52} priority />
         </a>
 
         <nav aria-label="Navegação principal" className="hidden xl:block">
@@ -109,7 +120,7 @@ export default function Header({ showResults }: { showResults: boolean }) {
       <div
         id="menu-mobile"
         hidden={!open}
-        className="h-[calc(100dvh-72px)] overflow-y-auto border-t border-line bg-ink/95 backdrop-blur-xl xl:hidden"
+        className="h-[calc(100dvh-76px)] overflow-y-auto border-t border-line bg-ink/95 backdrop-blur-xl xl:hidden"
       >
         <nav aria-label="Navegação móvel" className="container-x py-6">
           <ul className="flex flex-col">

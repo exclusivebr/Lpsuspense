@@ -39,7 +39,7 @@ export default function Offer() {
             <div aria-hidden className="grid-bg absolute inset-0 opacity-50" />
             <div className="relative">
               <div className="flex flex-wrap items-center justify-between gap-4">
-                <Logo height={40} />
+                <Logo height={60} />
                 {siteConfig.nextClass.label ? (
                   <span className="rounded-full border border-cyan/40 bg-cyan/10 px-3 py-1 text-[11px] font-semibold tracking-[0.14em] text-cyan uppercase">{siteConfig.nextClass.label}</span>
                 ) : null}

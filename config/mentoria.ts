@@ -91,7 +91,7 @@ export const siteConfig = {
     slogan: "AQUI NÃO TEM MÁGICA. TEM TRÁFEGO PESADO.",
     /** Logo oficial (horizontal, fundo transparente). Enquanto for null,
      *  é exibida uma marca tipográfica provisória. */
-    logo: null as ImageAsset | null,
+    logo: { src: "/mentoria/logo.webp", alt: "Marcha no Tráfego", width: 948, height: 464 } as ImageAsset | null,
     agency: "Agência Mantovam",
     agencyUrl: "" as string,
   },

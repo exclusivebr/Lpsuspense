@@ -12,7 +12,7 @@ export default function FinalCta() {
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan/40 to-transparent" />
       </div>
       <div className="container-x relative text-center">
-        <div className="reveal flex justify-center"><Logo height={48} /></div>
+        <div className="reveal flex justify-center"><Logo height={96} className="drop-shadow-[0_0_40px_rgba(0,220,232,0.35)]" /></div>
         <h2 id="final-title" className="reveal mx-auto mt-10 max-w-4xl font-display text-[2rem] leading-[1.05] font-extrabold tracking-[-0.03em] text-balance uppercase sm:text-5xl lg:text-6xl">
           O mercado não espera. <span className="text-gradient-anim">Sua evolução também não precisa esperar.</span>
         </h2>
