@@ -11,6 +11,7 @@ export const NAV = [
   { href: "#beneficios", label: "Benefícios" },
   { href: "#networking", label: "Networking" },
   { href: "#comunidade", label: "Comunidade" },
+  { href: "#app", label: "O app" },
   { href: "#seu-mentor", label: "Seu mentor" },
   { href: "#resultados", label: "Resultados" },
   { href: "#duvidas", label: "Dúvidas" },

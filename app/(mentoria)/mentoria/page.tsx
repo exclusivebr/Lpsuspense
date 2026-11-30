@@ -12,6 +12,7 @@ import FloatingWhatsApp from "@/components/mentoria/FloatingWhatsApp";
 import Footer from "@/components/mentoria/Footer";
 import ForWhom from "@/components/mentoria/ForWhom";
 import Header from "@/components/mentoria/Header";
+import AppShowcase from "@/components/mentoria/AppShowcase";
 import Hero from "@/components/mentoria/Hero";
 import Marquee from "@/components/mentoria/Marquee";
 import Mentor from "@/components/mentoria/Mentor";
@@ -61,6 +62,7 @@ export default function MentoriaPage() {
         <Pillars />
         <Networking />
         <Community />
+        <AppShowcase />
         <Differentials />
         <Mentor />
         {showResults ? <Results /> : null}

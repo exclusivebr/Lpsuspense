@@ -9,6 +9,7 @@ const ROWS = [
   ["Dificuldade para acompanhar o mercado", "Comunidade vitalícia"],
   ["Falta de direcionamento", "60 dias de acompanhamento"],
   ["Poucas conexões profissionais", "Ecossistema de profissionais"],
+  ["Conteúdo espalhado e desatualizado", "App Marcha no Tráfego vitalício"],
 ];
 
 export default function Comparison() {

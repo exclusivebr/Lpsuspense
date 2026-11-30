@@ -118,9 +118,9 @@ export default function Community() {
           {/* Smartphone */}
           <div className="absolute -bottom-6 right-0 w-[34%] max-w-[230px] animate-float sm:right-[2%] sm:w-[26%]">
             <div className="rounded-[1.8rem] border border-snow/15 bg-[#0a1118] p-1.5 shadow-2xl shadow-black/80 sm:rounded-[2.2rem] sm:p-2">
-              <div className="relative aspect-[9/19.5] overflow-hidden rounded-[1.4rem] border border-line sm:rounded-[1.8rem]">
+              <div className="relative aspect-[921/2000] overflow-hidden rounded-[1.4rem] border border-line sm:rounded-[1.8rem]">
                 <Screen variant="phone" />
-                <span aria-hidden className="absolute left-1/2 top-1.5 h-3.5 w-1/3 -translate-x-1/2 rounded-full bg-black" />
+                {!siteConfig.community.phoneScreenshot ? <span aria-hidden className="absolute left-1/2 top-1.5 h-3.5 w-1/3 -translate-x-1/2 rounded-full bg-black" /> : null}
               </div>
             </div>
           </div>

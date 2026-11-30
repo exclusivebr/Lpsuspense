@@ -7,7 +7,7 @@ const ITEMS = [
   { icon: Telescope, title: "Visão de negócio", text: "Aprenda a enxergar além das plataformas de anúncios e desenvolva uma mentalidade profissional." },
   { icon: RefreshCcw, title: "Conhecimento atualizado", text: "Esteja conectado às mudanças e oportunidades do mercado digital." },
   { icon: Network, title: "Networking vitalício", text: "Construa relacionamentos profissionais que vão além do período da mentoria." },
-  { icon: InfinityIcon, title: "Ecossistema próprio", text: "Tenha acesso permanente à comunidade Marcha no Tráfego." },
+  { icon: InfinityIcon, title: "Ecossistema próprio", text: "Tenha acesso permanente ao app e à comunidade Marcha no Tráfego." },
 ];
 
 export default function Differentials() {

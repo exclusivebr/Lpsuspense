@@ -119,7 +119,7 @@ export const siteConfig = {
   /* ---------------------------------------------------------- */
   community: {
     /** Screenshot vertical do app (celular). Recomendado 1170x2532. */
-    phoneScreenshot: null as ImageAsset | null,
+    phoneScreenshot: { src: "/mentoria/app-celular.webp", alt: "Menu do app Marcha no Tráfego com atualizações, avisos, networking, Meta Status e grupo do WhatsApp", width: 921, height: 2000 } as ImageAsset | null,
     /** Screenshot horizontal (computador). Recomendado 1920x1200. */
     desktopScreenshot: null as ImageAsset | null,
   },

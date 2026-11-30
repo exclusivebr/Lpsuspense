@@ -4,7 +4,7 @@ const ITEMS = [
   { icon: CalendarCheck2, title: "60 DIAS", count: 60, text: "De acompanhamento", href: "#como-funciona" },
   { icon: UsersRound, title: "EM GRUPO", text: "Mentoria estratégica", href: "#a-mentoria" },
   { icon: Network, title: "VITALÍCIO", text: "Grupo de networking", href: "#networking" },
-  { icon: InfinityIcon, title: "VITALÍCIO", text: "Comunidade Marcha no Tráfego", href: "#comunidade" },
+  { icon: InfinityIcon, title: "VITALÍCIO", text: "App e comunidade Marcha no Tráfego", href: "#app" },
 ];
 
 export default function BenefitsBar() {

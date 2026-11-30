@@ -10,6 +10,7 @@ const INCLUDED = [
   "Desenvolvimento profissional.",
   "Troca de experiências.",
   "Grupo de networking vitalício.",
+  "Acesso vitalício ao app Marcha no Tráfego.",
   "Acesso vitalício à comunidade Marcha no Tráfego.",
   "Conexão com profissionais do mercado digital.",
 ];
