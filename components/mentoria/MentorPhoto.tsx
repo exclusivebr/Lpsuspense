@@ -17,7 +17,7 @@ export default function MentorPhoto({ photo, priority = false, sizes }: { photo:
     );
   }
   return (
-    <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 pb-16 text-center" role="img" aria-label="Espaço reservado para a foto oficial de Luis Fernando Mantovam">
+    <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-center" role="img" aria-label="Espaço reservado para a foto oficial de Luis Fernando Mantovam">
       <div className="grid size-20 place-items-center rounded-full border border-cyan/30 bg-cyan/5">
         <UserRound className="size-9 text-cyan/70" aria-hidden />
       </div>

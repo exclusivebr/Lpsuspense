@@ -105,10 +105,6 @@ export default function Hero() {
             </svg>
             <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,rgba(5,9,13,0.9))]" />
             <MentorPhoto photo={siteConfig.mentor.heroPhoto} priority sizes="(min-width: 1024px) 45vw, 90vw" />
-            <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
-              <p className="font-display text-sm font-bold tracking-[0.12em] text-snow">LUIS FERNANDO MANTOVAM</p>
-              <p className="mt-1 text-xs text-mist">CEO da Agência Mantovam · Fundador da Marcha no Tráfego</p>
-            </div>
           </div>
 
           {/* Indicadores visuais (decorativos, sem números inventados) */}
