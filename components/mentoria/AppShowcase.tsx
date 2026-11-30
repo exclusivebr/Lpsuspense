@@ -116,30 +116,6 @@ export default function AppShowcase() {
                     <div aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(115deg,rgba(255,255,255,0.08),transparent_35%)]" />
                   </div>
                 </div>
-                {/* Selos flutuantes */}
-                <div aria-hidden className="pop absolute -left-10 top-[18%] sm:-left-16" style={{ "--d2": "500ms" } as React.CSSProperties}>
-                  <div className="glow-card flex items-center gap-2.5 rounded-2xl px-3.5 py-2.5 shadow-2xl shadow-black/60 backdrop-blur">
-                    <span className="grid size-8 place-items-center rounded-lg bg-gradient-to-br from-cyan to-blue text-ink"><InfinityIcon className="size-4" strokeWidth={2.6} /></span>
-                    <div className="leading-tight">
-                      <p className="font-display text-xs font-extrabold text-snow">VITALÍCIO</p>
-                      <p className="text-[10px] text-mist">sem prazo para acabar</p>
-                    </div>
-                  </div>
-                </div>
-                <div aria-hidden className="pop absolute -right-8 bottom-[22%] sm:-right-14" style={{ "--d2": "800ms" } as React.CSSProperties}>
-                  <div className="glow-card flex items-center gap-2.5 rounded-2xl px-3.5 py-2.5 shadow-2xl shadow-black/60 backdrop-blur">
-                    <span className="relative grid size-8 place-items-center rounded-lg bg-cyan/15 text-cyan">
-                      <BellRing className="size-4" />
-                      <span className="absolute -right-0.5 -top-0.5 size-2.5 rounded-full bg-cyan">
-                        <span className="absolute inset-0 animate-ping rounded-full bg-cyan" />
-                      </span>
-                    </span>
-                    <div className="leading-tight">
-                      <p className="font-display text-xs font-extrabold text-snow">NOVA ATUALIZAÇÃO</p>
-                      <p className="text-[10px] text-mist">direto no seu celular</p>
-                    </div>
-                  </div>
-                </div>
               </div>
             </div>
           </div>
