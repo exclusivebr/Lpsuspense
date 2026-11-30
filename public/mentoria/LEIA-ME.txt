@@ -1,0 +1,9 @@
+Coloque aqui as imagens oficiais da página /mentoria (de preferência .webp):
+
+  logo.webp ............ logo Marcha no Tráfego (horizontal, fundo transparente)
+  mentor.webp .......... foto do Luis Fernando Mantovam (vertical 4:5, fundo escuro)
+  app-celular.webp ..... screenshot do aplicativo no celular (ex.: 1170x2532)
+  app-desktop.webp ..... screenshot do aplicativo no computador (ex.: 1920x1200)
+  resultados/*.webp .... prints de resultados e depoimentos reais
+
+Depois informe os caminhos em config/mentoria.ts.
