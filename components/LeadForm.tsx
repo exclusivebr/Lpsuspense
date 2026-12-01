@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { formatPhone, validateLead } from "@/lib/validate";
 import { newEventId, trackLead } from "@/lib/pixel";
+import { readTracking } from "@/components/Tracking";
 
 const WHATS = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "").replace(/\D/g, "");
 const MSG =
@@ -23,15 +24,6 @@ function whatsappUrl(nome: string) {
   const first = nome.split(" ")[0] || "";
   const text = encodeURIComponent(MSG.replace(/\{nome\}/g, first));
   return `https://wa.me/${WHATS}?text=${text}`;
-}
-
-function readUtm() {
-  const out: Record<string, string> = {};
-  const q = new URLSearchParams(window.location.search);
-  q.forEach((v, k) => {
-    if (k.startsWith("utm_")) out[k] = v;
-  });
-  return out;
 }
 
 export default function LeadForm() {
@@ -59,9 +51,9 @@ export default function LeadForm() {
         body: JSON.stringify({
           ...v.data,
           empresa,
-          utm: readUtm(),
+          utm: readTracking(),
           eventId,
-          fbclid: new URLSearchParams(window.location.search).get("fbclid") || undefined,
+          fbclid: readTracking().fbclid,
           sourceUrl: window.location.href,
         }),
       });

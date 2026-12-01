@@ -3,6 +3,8 @@ import { isAdmin } from "@/lib/auth";
 import { listLeads, storageConfigured } from "@/lib/db";
 import { formatPhone } from "@/lib/validate";
 import { login, logout, removeLead } from "./actions";
+import AdminNav from "@/components/AdminNav";
+import { parseOrigin, type Tracking } from "@/lib/tracking";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Admin — Lista confidencial", robots: { index: false, follow: false } };
@@ -12,6 +14,13 @@ const fmt = new Intl.DateTimeFormat("pt-BR", {
   timeStyle: "short",
   timeZone: "America/Sao_Paulo",
 });
+
+function origem(utm?: Tracking) {
+  if (!utm) return "—";
+  const o = parseOrigin(utm);
+  const parts = [utm.utm_source, o.campaign.name ?? o.campaign.id, o.ad.name ?? o.ad.id].filter(Boolean);
+  return parts.length ? parts.join(" / ") : Object.values(utm).join(" / ");
+}
 
 function waLink(tel: string) {
   const d = tel.replace(/\D/g, "");
@@ -58,6 +67,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
 
   return (
     <main className="admin">
+      <AdminNav active="/admin" />
       <div className="admin-head">
         <div>
           <span className="stamp mono">Confidencial</span>
@@ -116,7 +126,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
                   <td>{l.nome}</td>
                   <td><a href={`mailto:${l.email}`}>{l.email}</a></td>
                   <td><a href={waLink(l.telefone)} target="_blank" rel="noreferrer">{formatPhone(l.telefone)}</a></td>
-                  <td className="mono dim">{l.utm ? Object.values(l.utm).join(" / ") : "—"}</td>
+                  <td className="mono dim">{origem(l.utm)}</td>
                   <td>
                     <form action={removeLead}>
                       <input type="hidden" name="id" value={l.id} />

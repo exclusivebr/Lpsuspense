@@ -1,5 +1,6 @@
 import { Redis } from "@upstash/redis";
 import { put, list, get, del } from "@vercel/blob";
+import type { Tracking } from "@/lib/tracking";
 
 export type Lead = {
   id: string;
@@ -7,7 +8,7 @@ export type Lead = {
   email: string;
   telefone: string;
   createdAt: string;
-  utm?: Record<string, string>;
+  utm?: Tracking;
   userAgent?: string;
 };
 

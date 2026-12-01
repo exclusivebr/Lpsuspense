@@ -4,6 +4,7 @@ import LeadForm from "@/components/LeadForm";
 import MetaPixel from "@/components/MetaPixel";
 import RecClock from "@/components/RecClock";
 import Rotator from "@/components/Rotator";
+import Tracking from "@/components/Tracking";
 import portrait from "@/public/agente.jpg";
 
 const LAUNCH = process.env.NEXT_PUBLIC_LAUNCH_DATE;
@@ -33,6 +34,7 @@ export default function Home() {
   return (
     <main className="page">
       <MetaPixel />
+      <Tracking />
       <div className="bg-noise" aria-hidden="true" />
 
       <section className="file mono">
